@@ -51,7 +51,7 @@ CREATE TABLE infectious_cases (
 ### 1.4. Імпорт даних
 
 ```sql
-LOAD DATA LOCAL INFILE '/home/dima/03Neo/09RDBS/goit-rdb-fp/infectious_cases.csv'
+LOAD DATA LOCAL INFILE '/home/user/RDBS/goit-rdb-fp/infectious_cases.csv'
 INTO TABLE infectious_cases
 FIELDS TERMINATED BY ','
 OPTIONALLY ENCLOSED BY '"'

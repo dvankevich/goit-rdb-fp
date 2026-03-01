@@ -125,30 +125,6 @@ ORDER BY
 
 ```
 
-### Топ-3 хвороби в Україні за останні 10 років
-
-```sql
-SELECT
-    e.name AS Country,
-    -- загальна суму по кожній хворобі за 10 років
-    SUM(id.number_tuberculosis) AS Total_TB,
-    SUM(id.number_hiv) AS Total_HIV,
-    SUM(id.number_malaria) AS Total_Malaria,
-    SUM(id.number_cholera_cases) AS Total_Cholera,
-    SUM(id.polio_cases) AS Total_Polio,
-    SUM(id.number_rabies) AS Total_Rabies
-FROM
-    infectious_data id
-JOIN
-    entities e ON id.entity_id = e.id
-WHERE
-    e.name = 'Ukraine'
-    -- обмеження періоду (10 років)
-    AND CalculateYearDifference(id.year) <= 10
-GROUP BY
-    e.name;
-```
-
 ### Найбільша кількість випадків за 2019 рік
 
 ```sql
